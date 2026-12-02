@@ -1,0 +1,15 @@
+@echo off
+rem Carrega o ambiente portatil do pendrive (Node, Git e caches ficam todos aqui).
+set "RAIZ=%~dp0"
+set "RAIZ=%RAIZ:~0,-1%"
+set "PATH=%RAIZ%\ferramentas\node;%RAIZ%\ferramentas\git\cmd;%PATH%"
+set "npm_config_cache=%RAIZ%\ferramentas\cache\npm"
+set "npm_config_prefix=%RAIZ%\ferramentas\npm-global"
+set "npm_config_update_notifier=false"
+set "npm_config_fund=false"
+set "ELECTRON_CACHE=%RAIZ%\ferramentas\cache\electron"
+set "ELECTRON_BUILDER_CACHE=%RAIZ%\ferramentas\cache\electron-builder"
+set "TEMP=%RAIZ%\ferramentas\tmp"
+set "TMP=%RAIZ%\ferramentas\tmp"
+set "GIT_CONFIG_GLOBAL=%RAIZ%\ferramentas\gitconfig"
+set "XDG_CONFIG_HOME=%RAIZ%\ferramentas\config"

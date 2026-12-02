@@ -1,0 +1,37 @@
+# dependências e builds
+node_modules/
+node_modules_velho/
+out/
+dist/
+ferramentas/
+cache/
+tmp/
+*.log
+
+# dados do app: vendas, configurações, token do webhook e chave criptografada.
+# NUNCA remova esta linha.
+dados/
+
+# segredos: nunca vão para o repositório
+.env
+.env.*
+!.env.exemplo
+*.pem
+*.key
+segredos.json
+
+# executáveis gerados localmente
+Ignis.exe
+Impacto.exe
+build/previa-*.png
+
+# arquivos locais do ambiente de teste
+ambiente-teste.ps1
+
+# app descompactado usado localmente
+app/
+
+# anotações internas do desenvolvimento (ficam só no pendrive)
+CLAUDE.md
+docs/PROGRESSO.md
+docs/captura.png

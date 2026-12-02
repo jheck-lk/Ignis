@@ -1,0 +1,39 @@
+# Ao criar uma tag "v0.1.0" (por exemplo), o próprio GitHub compila o Ignis a
+# partir do código público e publica na página de Releases:
+#   - Ignis-Instalador-<versão>.exe
+#   - Ignis-Portatil-<versão>.exe
+#   - SHA256SUMS.txt (impressões digitais para conferir os downloads)
+# Assim qualquer pessoa pode ver exatamente como o instalador foi feito.
+name: Lançamento
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run verificar-segredos
+      - run: npm run typecheck
+      - name: Gerar instalador e portátil
+        run: npm run dist
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Publicar na página de Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Ignis-Instalador-*.exe
+            dist/Ignis-Portatil-*.exe
+            dist/SHA256SUMS.txt
+          generate_release_notes: true

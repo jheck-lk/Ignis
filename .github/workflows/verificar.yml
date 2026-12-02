@@ -1,0 +1,26 @@
+# Roda a cada envio e pull request: segredos, tipos e vulnerabilidades.
+name: Verificar
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Procurar chaves/senhas esquecidas
+        run: npm run verificar-segredos
+      - name: Checar tipos
+        run: npm run typecheck
+      - name: Vulnerabilidades nas dependências do app
+        run: npm audit --omit=dev
